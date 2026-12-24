@@ -226,7 +226,7 @@
     <div class="scroll-gradient"></div>
 
     <!-- NAV BAR -->
-    <nav>
+    <nav id="navbar">
         <h1 onclick="location.href='/'">ONxAI</h1>
         <ul>
             <li><a href="#about">About</a></li>
@@ -287,6 +287,7 @@
     <script>
         const gradient = document.querySelector(".scroll-gradient");
         const hero = document.querySelector("#hero");
+        const navbar = document.querySelector("#navbar");
 
         window.addEventListener("scroll", () => {
             const scrollY = window.scrollY;
@@ -302,6 +303,12 @@
             // Hero background fades OUT
             const heroBgOpacity = 1 - progress * 2;
             hero.style.backgroundColor = `rgba(0, 0, 0, ${heroBgOpacity})`;
+            if (progress >= 0.75) {
+                navbar.style.backgroundColor = `rgba(0, 0, 0, 0)`;
+            }
+            else {
+                navbar.style.backgroundColor = `rgba(0, 0, 0, 1)`;
+            }
         });
     </script>
 
